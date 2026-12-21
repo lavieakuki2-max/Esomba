@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#e7ebef"/>
+  <path d="M170 350h50l54-100c11-20 30-32 53-32h249c24 0 43 12 55 33l52 99h48c18 0 32 14 32 32v48H136v-48c0-18 15-32 34-32Z" fill="#273746"/>
+  <path d="m306 244-48 94h358l-49-94c-8-15-20-22-38-22H345c-17 0-30 7-39 22Z" fill="#b9c9d6"/>
+  <circle cx="267" cy="419" r="48" fill="#17212b"/><circle cx="267" cy="419" r="22" fill="#d2d9df"/>
+  <circle cx="636" cy="419" r="48" fill="#17212b"/><circle cx="636" cy="419" r="22" fill="#d2d9df"/>
+  <text x="450" y="130" text-anchor="middle" fill="#536575" font-family="Arial,sans-serif" font-size="32">Photo du véhicule</text>
+</svg>
