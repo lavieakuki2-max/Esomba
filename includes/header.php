@@ -5,6 +5,8 @@ $flashMessage = take_flash();
 $cartCount = is_array($_SESSION['cart'] ?? null) ? count($_SESSION['cart']) : 0;
 $requestPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
 $isAdminArea = str_contains($requestPath, '/admin/');
+$stylesheetPath = __DIR__ . '/../assets/css/style.css';
+$stylesheetVersion = is_file($stylesheetPath) ? (string) filemtime($stylesheetPath) : '1';
 ?>
 <!doctype html>
 <html lang="fr">
@@ -14,7 +16,7 @@ $isAdminArea = str_contains($requestPath, '/admin/');
     <meta name="description" content="Vente de véhicules sélectionnés par Esomba Logistique.">
     <title><?= h($pageTitle) ?> | Esomba Logistique</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= h(app_url('/assets/css/style.css')) ?>" rel="stylesheet">
+    <link href="<?= h(app_url('/assets/css/style.css?v=' . $stylesheetVersion)) ?>" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">

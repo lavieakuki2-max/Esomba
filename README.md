@@ -32,13 +32,34 @@ database.sql               schéma relationnel et données de démonstration
 
    Ce mot de passe est volontairement simple pour la démonstration locale. Pour une base déjà créée, importer `database-admin.sql`.
 
-6. Vérifier que `uploads/vehicules/` est accessible en écriture au processus PHP. En production, déplacer les uploads hors de la racine publique et servir les fichiers via un contrôleur.
+6. Vérifier que `uploads/vehicules/` est accessible en écriture au processus PHP. Les photos sont servies directement depuis ce dossier; ne le déplacez pas sans adapter aussi leur mode de livraison dans l’application.
 
 Pour ajouter la gestion automatique des réservations sur une base déjà créée, importer `database-reservations.sql`. Les réservations sont automatiquement remises disponibles après la durée définie par `RESERVATION_HOURS` (48 heures par défaut).
 
 Pour ajouter les galeries de photos sur une base déjà créée, importer `database-vehicle-images.sql`. Chaque nouvelle fiche véhicule doit avoir au moins 3 photos JPEG, PNG ou WebP (5 Mo maximum chacune). Les photos existantes peuvent être complétées depuis l’administration; la fiche publique les présente en galerie.
 
 Bootstrap est chargé depuis jsDelivr; une démonstration hors ligne doit télécharger et servir localement Bootstrap. Configurez HTTPS en production pour que le cookie de session soit marqué `Secure`.
+
+## Déploiement sur Kennhosting (ou hébergement PHP/MySQL)
+
+Le projet est prévu pour un hébergement web mutualisé avec PHP et MySQL. Avant de souscrire ou de déployer, confirmez dans l’offre Kennhosting la disponibilité de **PHP 8.1 ou plus**, **MySQL 8.0.16 ou plus**, ainsi que des extensions PHP `PDO MySQL`, `mbstring` et `fileinfo`. Le panneau et les versions exactes dépendent de l’offre.
+
+1. Dans le panneau d’hébergement, créez une base MySQL et un utilisateur, puis attribuez-lui les privilèges sur cette base.
+2. Sélectionnez cette base dans phpMyAdmin et importez `database-production.sql`. Ce schéma ne contient ni données de démonstration ni compte admin avec mot de passe connu. N’utilisez pas `database.sql` en production : il inclut les données de démonstration et un compte admin de test.
+3. Téléversez les fichiers du site dans le dossier racine du domaine (souvent `public_html`), sans téléverser `.git`, `.vscode` ni les fichiers SQL. Gardez les fichiers `.htaccess` et `.user.ini`; ils protègent les dossiers internes et règlent la taille des photos.
+4. Copiez `.env.example` sous le nom `.env`, puis remplacez les valeurs de base de données par celles fournies par Kennhosting (le préfixe du nom de base et de l’utilisateur est souvent requis). Ne publiez et ne partagez jamais ce fichier. Le `.htaccess` racine en bloque l’accès HTTP.
+5. Activez le certificat SSL/HTTPS dans le panneau avant de tester la connexion. Le cookie de session devient alors `Secure` automatiquement.
+6. Vérifiez que `uploads/vehicules/` est accessible en écriture par PHP. Commencez par les permissions `755`; si l’hébergeur le demande, utilisez `775`, jamais `777`. Le dossier bloque déjà l’exécution des scripts téléversés.
+7. Créez un compte depuis la page d’inscription, puis promouvez uniquement ce compte en administrateur depuis phpMyAdmin en remplaçant l’adresse ci-dessous :
+
+   ```sql
+   UPDATE utilisateurs SET role = 'admin'
+   WHERE email = 'votre-adresse@example.com';
+   ```
+
+8. Testez inscription, connexion, catalogue, ajout de photos et commande. Configurez des sauvegardes régulières de la base et des photos.
+
+Les paiements restent **simulés** dans cette version : ne l’utilisez pas pour encaisser de vrais paiements. Une passerelle officielle et ses validations serveur sont nécessaires avant une mise en vente réelle.
 
 ## Modèle de données (MCD/MLD)
 
